@@ -1,0 +1,69 @@
+﻿@using Company.PL.DTOS
+@model IEnumerable<RoleDTO>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>All Role</h1>
+
+<br />
+<br />
+
+<a class="btn btn-primary" asp-action="Create" asp-controller="Role">Create Role</a>
+
+<br />
+<br />
+
+<form>
+    <div class="container m-4">
+        <div class="row">
+            <div class="col-6">
+                <input id="SearchInput" placeholder="Search By Name" name="SearchInput" class="form-control" />
+            </div>
+            <br />
+            <div class="col-6">
+                <input type="submit" class="btn btn-success" value="Search" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<br />
+<br />
+
+@if (Model.Count() > 0)
+{
+    <table class="table table-striped table-hover table-bordered align-middle text-center shadow-sm">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Details</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    
+                    <partial name="_ButtonPartialView" model="@item.Id" />
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="mt-4 alert alert-info">
+        <h4>There are no Roles</h4>
+    </div>
+}
+
+
+

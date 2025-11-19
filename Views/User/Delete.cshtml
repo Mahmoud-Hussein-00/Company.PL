@@ -1,0 +1,20 @@
+﻿@using Company.PL.DTOS
+@model UserToReturnDTO;
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete Page</h1>
+
+<br />
+<br />
+
+<form asp-action="Delete">
+
+    <partial name="UserPartialView/DeleteDetailsPartialView" />
+
+    <input type="submit" value="Delete" class="btn btn-danger" />
+    <a asp-controller="User" asp-action="Index" class="btn btn-light">Back To List</a>
+
+</form>

@@ -1,0 +1,116 @@
+﻿@model IEnumerable<Employee>;
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>All Employee</h1>
+
+ @* <p>@ViewBag.Message</p> *@
+@* <p>@ViewData["Message"]</p> *@
+
+@if (TempData["Message"] != null)
+{
+    <div id="tempMessage" class="alert alert-success text-center fw-bold mt-3" role="alert">
+        @TempData["Message"]
+    </div>
+}
+
+<form>
+    <div class="container m-4">
+        <div class="row">
+        <div class="col-6">
+            <input id="SearchInput" placeholder="Search By Name" name="SearchInput" class="form-control" />
+        </div>
+        <br />
+        <div class="col-6">
+            <input type="submit" class="btn btn-success" value="Search" />
+        </div>
+        </div>
+    </div>
+</form>
+
+
+<br />
+<br />
+
+<a class="btn btn-primary" asp-action="Create" asp-controller="Employee">Create Employee</a>
+
+<br />
+<br />
+
+@if(Model.Count() > 0)
+{
+    <table class="table table-striped table-hover table-bordered align-middle text-center shadow-sm">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Salary</th>
+                <th>IActive</th>
+                <th>IDeleted</th>
+                <th>Hiring Date</th>
+                <th>CreateAt</th>
+                <th>Departmant</th>
+                <th>Details</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                 <tr>
+                     <td><img src="~/files/Images/@item.ImageName" 
+                         class="img-fluid rounded-circle"></td>
+                    <td>@item.Name</td>
+                    <td>@item.Age</td>
+                    <td>@item.Email</td>
+                    <td>@item.Address</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Salary</td>
+                    <td>@item.IActive</td>
+                    <td>@item.IsDeleted</td>
+                    <td>@item.HiringDate</td>
+                    <td>@item.CreateAt</td>
+                    @if (@item.Department == null)
+                        {
+                        <td>No Department</td>
+                    }
+                    else
+                    {
+                        <td>@item.Department.Name</td>
+                    }
+                    <partial name="_ButtonPartialView" model="@item.Id.ToString()"/>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="mt-4 alert alert-info">
+        <h4>There are no employee</h4>
+    </div>
+}
+
+
+<script>
+    setTimeout(() => {
+        const message = document.getElementById('tempMessage');
+        if (message) {
+            message.style.transition = "opacity 0.8s ease";
+            message.style.opacity = "0";
+            setTimeout(() => message.remove(), 800);
+        }
+    }, 1000);
+  
+</script>
+
+
+
+

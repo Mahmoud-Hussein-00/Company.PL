@@ -1,0 +1,38 @@
+﻿@using Company.PL.DTOS
+@model SignInDTO;
+@{
+    ViewData["Title"] = "SignIn";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="main-agileinfo">
+	<div class="agileits-top">
+		<div asp-validation-summary="All" class="m-3 alert alert-info"></div>
+		<form asp-action="SignIn">
+
+			<input class="text email" asp-for="Email" placeholder="Email" required="">
+			<span asp-validation-for="Email" class="text-danger"></span>
+			<input class="text" asp-for="Password" placeholder="Password" required="">
+			<span asp-validation-for="Password" class="text-danger"></span>
+			<br />
+			<div class="wthree-text">
+				<label class="anim">
+					<input asp-for="RememberMe" class="checkbox">
+					<span>RememberMe!</span>
+				</label>
+				<div class="clear"> </div>
+			</div>
+			<input type="submit" value="SIGNIN">
+		</form>
+		<p><a asp-action="ForgetPassword" style="text-decoration: underline;">Forget Password?</a></p>
+
+		<br />
+		<p>Create New Account? <a href="SignUp"> SignUp Now!</a></p>
+	</div>
+</div>
+
+@section ValidationSection {
+	<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+	<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+

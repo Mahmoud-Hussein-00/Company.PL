@@ -1,0 +1,30 @@
+﻿@using Company.PL.DTOS
+@model RoleDTO;
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit Page</h1>
+
+<br />
+<br />
+
+<form asp-action="Edit" enctype="multipart/form-data">
+
+    <partial name="RolePartialView/CreateEditPartialView" />
+
+    <br />
+
+    <div class="my-3">
+        <a asp-action="AddOrRemoveUsers" class="btn btn-success" asp-route-roleId="@Model.Id">Add Or Remove User</a>
+        <input type="submit" value="Save" class="btn btn-warning" />
+        <a asp-action="Index" class="btn btn-light">Back To List</a>
+    </div>
+
+</form>
+
+@section ValidationSection {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

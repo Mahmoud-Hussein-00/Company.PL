@@ -1,0 +1,20 @@
+﻿@using Company.PL.DTOS
+@model RoleDTO;
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details Page</h1>
+
+<br />
+<br />
+
+<div>
+
+    <partial name="RolePartialView/DeleteDetailsPartialView" />
+
+    <a asp-controller="Role" asp-action="Edit" asp-route-Id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-controller="Role" asp-action="Index" class="btn btn-light">Back To List</a>
+
+</div>

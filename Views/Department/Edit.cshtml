@@ -1,0 +1,26 @@
+﻿@using Company.PL.DTOS
+@model CreateDepartmentDTO
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit Page</h1>
+<br />
+<br />
+<form asp-action="Edit">
+
+    <partial name="DepartmentPartialView/CreateEditPartialView" />
+
+    <div class="my-3">
+        <input type="submit" value="Save" class="btn btn-warning" />
+        <a asp-action="Index" class="btn btn-light">Back To List</a>
+    </div>
+
+</form>
+
+@section ValidationSection {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+

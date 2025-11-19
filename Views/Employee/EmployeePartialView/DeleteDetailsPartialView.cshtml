@@ -1,0 +1,81 @@
+﻿@model Employee
+
+
+
+<div class="form-group">
+    <label asp-for="Name" class="col-form-label"></label>
+    <input readonly asp-for="Name" class="form-control" />
+</div>
+
+<div class="form-group">
+    <label asp-for="Age" class="col-form-label"></label>
+    <input readonly asp-for="Age" class="form-control" />
+</div>
+
+<div class="form-group">
+    <label asp-for="Email" class="col-form-label"></label>
+    <input readonly asp-for="Email" class="form-control" />
+</div>
+
+<div class="form-group">
+    <label asp-for="Address" class="col-form-label"></label>
+    <input readonly asp-for="Address" class="form-control" />
+</div>
+
+<div class="form-group">
+    <label asp-for="Phone" class="col-form-label"></label>
+    <input readonly asp-for="Phone" class="form-control" />
+</div>
+
+<div class="form-group">
+    <label asp-for="Salary" class="col-form-label"></label>
+    <input readonly asp-for="Salary" class="form-control" />
+</div>
+
+<br />
+
+<div class="form-group d-flex align-items-center mb-2">
+    <label class="me-2 fw-bold">Active:</label>
+    <input type="checkbox" disabled @(Model.IActive ? "checked" : "") />
+</div>
+
+<br />
+
+<div class="form-group d-flex align-items-center">
+    <label class="me-2 fw-bold">Deleted:</label>
+    <input type="checkbox" disabled @(Model.IsDeleted ? "checked" : "") />
+</div>
+
+
+<br />
+
+<div class="form-group">
+    <label asp-for="HiringDate" class="col-form-label"></label>
+    <input readonly asp-for="HiringDate" class="form-control" />
+</div>
+
+<div class="form-group">
+    <label asp-for="CreateAt" class="col-form-label"></label>
+    <input readonly asp-for="CreateAt" class="form-control" />
+</div>
+
+<br />
+
+<div class="my-3">
+    <label asp-for="Department" class="col-form-label fw-bold">Department:</label>
+    <input value="@Model.Department?.Name" class="form-control bg-light" readonly />
+</div>  
+
+<br />
+
+<label asp-for="@Model.ImageName" class="col-form-label fw-bold">Image:</label>
+
+<div class="m-3"">
+<img src="~/files/Images/@Model.ImageName"
+     class="img-thumbnail shadow"
+     style="width: 150px; height: 150px; object-fit: cover; object-position: top" />
+</div>
+
+<br />
+<br />
+

@@ -1,0 +1,20 @@
+﻿@using Company.PL.DTOS
+@model UserToReturnDTO;
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details Page</h1>
+
+<br />
+<br />
+
+<div>
+
+    <partial name="UserPartialView/DeleteDetailsPartialView" />
+
+    <a asp-controller="User" asp-action="Edit" asp-route-Id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-controller="User" asp-action="Index" class="btn btn-light">Back To List</a>
+
+</div>
